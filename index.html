@@ -1,0 +1,403 @@
+<!<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AYM DIGITAL LAB V3.0</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #050914;
+    color: #00ffcc;
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+body.light {
+    background: #eeeeee;
+    color: #111;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    border: 1px solid #00ffcc;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+h1 {
+    color: #00ffcc;
+}
+
+.panel {
+    background: #101b2c;
+    border: 1px solid #00ffcc;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+body.light .panel {
+    background: white;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #00ffcc;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #00ffcc;
+    color: #001510;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+}
+
+#output {
+    min-height: 40px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    color: #00ff88;
+}
+
+.status {
+    color: lime;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>AYM DIGITAL LAB</h1>
+<p>ADVANCED DEVELOPER CONTROL CENTRE</p>
+<p>VERSION 3.0</p>
+<p class="status">● SYSTEM ONLINE</p>
+</header>
+
+<section class="panel">
+<h2>⏰ SYSTEM CLOCK</h2>
+<h2 id="clock">Loading...</h2>
+<p id="date"></p>
+</section>
+
+<section class="panel" id="loginPanel">
+<h2>🔐 DEVELOPER LOGIN</h2>
+<input id="username" placeholder="Enter your name">
+<button onclick="login()">LOGIN</button>
+<p id="greeting"></p>
+</section>
+
+<div id="dashboard" class="hidden">
+
+<section class="panel">
+<h2>🖥️ SYSTEM INFORMATION</h2>
+<p id="internet">Internet: Checking...</p>
+<p id="battery">Battery: Checking...</p>
+<p id="screen">Screen: Checking...</p>
+</section>
+
+<section class="panel">
+<h2>⌨️ COMMAND TERMINAL</h2>
+
+<input id="command" placeholder="Type help and press EXECUTE">
+
+<button onclick="runCommand()">EXECUTE</button>
+<button onclick="startVoice()">🎤 VOICE</button>
+<button onclick="clearTerminal()">CLEAR</button>
+
+<div id="output">Terminal ready. Type HELP.</div>
+</section>
+
+<section class="panel">
+<h2>🎨 DISPLAY SETTINGS</h2>
+<button onclick="setTheme('dark')">DARK MODE</button>
+<button onclick="setTheme('light')">LIGHT MODE</button>
+</section>
+
+<section class="panel">
+<h2>📚 COMMAND DIRECTORY</h2>
+<p>
+hello, time, date, help, battery, online, screen,
+dark, light, clear, about, joke, motivate,
+password, logout, voice, status
+</p>
+</section>
+
+</div>
+
+<footer>
+<p>Created with ambition by AYM 🚀</p>
+</footer>
+
+</div>
+
+<script>
+
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
+
+    document.getElementById("date").textContent =
+        new Date().toDateString();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function login() {
+    let name = document.getElementById("username").value.trim();
+
+    if (!name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    document.getElementById("greeting").textContent =
+        "Welcome, " + name + "!";
+
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("loginPanel").classList.add("hidden");
+}
+
+function setTheme(theme) {
+    document.body.classList.toggle("light", theme === "light");
+}
+
+function clearTerminal() {
+    document.getElementById("output").textContent = "";
+    document.getElementById("command").value = "";
+}
+
+function runCommand() {
+
+    let command = document.getElementById("command")
+        .value.trim().toLowerCase();
+
+    let output = document.getElementById("output");
+
+    switch(command) {
+
+        case "hello":
+            output.textContent = "Hello Developer! Welcome back.";
+            break;
+
+        case "time":
+            output.textContent = new Date().toLocaleTimeString();
+            break;
+
+        case "date":
+            output.textContent = new Date().toDateString();
+            break;
+
+        case "help":
+            output.textContent =
+            "Commands:\nhello\ntime\ndate\nhelp\nbattery\nonline\nscreen\ndark\nlight\nclear\nabout\njoke\nmotivate\npassword\nlogout\nvoice\nstatus";
+            break;
+
+        case "battery":
+            getBattery();
+            break;
+
+        case "online":
+            output.textContent = navigator.onLine ?
+                "Internet connection ONLINE" :
+                "Internet connection OFFLINE";
+            break;
+
+        case "screen":
+            output.textContent =
+                "Screen: " + screen.width + " x " + screen.height;
+            break;
+
+        case "dark":
+            setTheme("dark");
+            output.textContent = "Dark mode activated.";
+            break;
+
+        case "light":
+            setTheme("light");
+            output.textContent = "Light mode activated.";
+            break;
+
+        case "clear":
+            clearTerminal();
+            return;
+
+        case "about":
+            output.textContent =
+                "AYM DIGITAL LAB V3.0. Your personal developer control centre.";
+            break;
+
+        case "joke":
+            output.textContent =
+                "Why do programmers love coffee? Because Java is their favourite!";
+            break;
+
+        case "motivate":
+            output.textContent =
+                "Every expert was once a beginner. Keep building!";
+            break;
+
+        case "password":
+            output.textContent = generatePassword();
+            break;
+
+        case "logout":
+            document.getElementById("dashboard").classList.add("hidden");
+            document.getElementById("loginPanel").classList.remove("hidden");
+            document.getElementById("greeting").textContent = "";
+            output.textContent = "Logged out.";
+            break;
+
+        case "voice":
+            startVoice();
+            break;
+
+        case "status":
+            output.textContent =
+                "AYM DIGITAL LAB: ONLINE\nVersion: 3.0";
+            break;
+
+        default:
+            output.textContent =
+                "Unknown command. Type HELP.";
+    }
+}
+
+async function getBattery() {
+    let output = document.getElementById("output");
+
+    if (!navigator.getBattery) {
+        output.textContent = "Battery information not supported.";
+        return;
+    }
+
+    try {
+        let battery = await navigator.getBattery();
+
+        output.textContent =
+            "Battery: " + Math.round(battery.level * 100) + "%";
+    } catch(error) {
+        output.textContent = "Battery information unavailable.";
+    }
+}
+
+function generatePassword() {
+    let chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+
+    let values = new Uint32Array(16);
+    crypto.getRandomValues(values);
+
+    let password = "";
+
+    for (let value of values) {
+        password += chars[value % chars.length];
+    }
+
+    return "Generated password: " + password;
+}
+
+function startVoice() {
+
+    let SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        document.getElementById("output").textContent =
+            "Voice recognition is not supported in this browser.";
+        return;
+    }
+
+    let recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.onresult = function(event) {
+        let spoken = event.results[0][0].transcript;
+
+        document.getElementById("command").value = spoken;
+
+        runCommand();
+    };
+
+    recognition.onerror = function() {
+        document.getElementById("output").textContent =
+            "Voice recognition failed. Check microphone permission.";
+    };
+
+    recognition.start();
+}
+
+document.getElementById("internet").textContent =
+    "Internet: " + (navigator.onLine ? "ONLINE" : "OFFLINE");
+
+window.addEventListener("online", function() {
+    document.getElementById("internet").textContent =
+        "Internet: ONLINE";
+});
+
+window.addEventListener("offline", function() {
+    document.getElementById("internet").textContent =
+        "Internet: OFFLINE";
+});
+
+document.getElementById("screen").textContent =
+    "Screen: " + screen.width + " x " + screen.height;
+
+if (navigator.getBattery) {
+    navigator.getBattery().then(function(battery) {
+        document.getElementById("battery").textContent =
+            "Battery: " + Math.round(battery.level * 100) + "%";
+    }).catch(function() {
+        document.getElementById("battery").textContent =
+            "Battery: Unavailable";
+    });
+} else {
+    document.getElementById("battery").textContent =
+        "Battery: Not supported";
+}
+
+</script>
+
+</body>
+</html>
